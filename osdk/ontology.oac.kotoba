@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2144
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco2144mechanicalengineering.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2144")
+  (:iri-base "https://itonami.cloud/ns/isco-2144-mechanical-engineering#")
+
+  (class :isco-2144-mechanical-engineering/InspectionRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/robotModel :isco-2144-mechanical-engineering/calibrationDate :isco-2144-mechanical-engineering/sensorCount :isco-2144-mechanical-engineering/isOperational])
+    (:invariant "No DesignSignOff may be marked isApproved=true without a corresponding human signOffAuthority and signOffTimestamp.")
+    (:meaning "Enforces that high-risk and safety-critical actions require human sign-off before execution."))
+
+  (class :isco-2144-mechanical-engineering/MeasurementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/measuredValue :isco-2144-mechanical-engineering/unitOfMeasure :isco-2144-mechanical-engineering/measurementTimestamp :isco-2144-mechanical-engineering/isAnomaly])
+    (:invariant "An ActorProposal with confidenceScore below 0.5 must not be auto-approved by the governor.")
+    (:meaning "Manages the lifecycle of actor-proposed actions from submission through governor evaluation to approval or rejection."))
+
+  (class :isco-2144-mechanical-engineering/DesignSignOff
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/signOffAuthority :isco-2144-mechanical-engineering/signOffTimestamp :isco-2144-mechanical-engineering/riskLevel :isco-2144-mechanical-engineering/isApproved])
+    (:invariant "A MeasurementRecord must have a measurementTimestamp that is not null and must be associated with exactly one InspectionRobot.")
+    (:meaning "Ensures measurement records are traceable to a specific robot and equipment asset with valid timestamps."))
+
+  (class :isco-2144-mechanical-engineering/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/policyName :isco-2144-mechanical-engineering/governanceLevel :isco-2144-mechanical-engineering/isActive :isco-2144-mechanical-engineering/lastModified])
+    (:invariant "An EquipmentAsset with isDecommissioned=true must not have any new MeasurementRecords created after its decommission date.")
+    (:meaning "Maintains the authoritative registry of physical equipment assets under inspection."))
+
+  (class :isco-2144-mechanical-engineering/ActorProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/proposedAction :isco-2144-mechanical-engineering/proposalTimestamp :isco-2144-mechanical-engineering/confidenceScore :isco-2144-mechanical-engineering/isApproved])
+    (:invariant "A GovernorPolicy with isActive=false must have a lastModified timestamp that precedes any active policy for the same governanceLevel.")
+    (:meaning "Tracks governor policy versions to ensure audit trail of governance rule changes."))
+
+  (class :isco-2144-mechanical-engineering/EquipmentAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-2144-mechanical-engineering/DomainGovernedArtifact])
+    (:primary-key :isco-2144-mechanical-engineering/entityId)
+    (:required [:isco-2144-mechanical-engineering/entityId :isco-2144-mechanical-engineering/assetTag :isco-2144-mechanical-engineering/installationDate :isco-2144-mechanical-engineering/operatingHours :isco-2144-mechanical-engineering/isDecommissioned])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical piece of mechanical equipment under inspection by the field robot, tracked across measurement cycles."))
+
+  (relation :isco-2144-mechanical-engineering/robotPerformsMeasurement
+    (:from :isco-2144-mechanical-engineering/InspectionRobot)
+    (:to :isco-2144-mechanical-engineering/MeasurementRecord)
+    (:foreign-key :isco-2144-mechanical-engineering/entityId))
+
+  (relation :isco-2144-mechanical-engineering/actorProposesAction
+    (:from :isco-2144-mechanical-engineering/ActorProposal)
+    (:to :isco-2144-mechanical-engineering/GovernorPolicy)
+    (:foreign-key :isco-2144-mechanical-engineering/entityId))
+
+  (relation :isco-2144-mechanical-engineering/governorGatesSignOff
+    (:from :isco-2144-mechanical-engineering/GovernorPolicy)
+    (:to :isco-2144-mechanical-engineering/DesignSignOff)
+    (:foreign-key :isco-2144-mechanical-engineering/entityId))
+
+  (relation :isco-2144-mechanical-engineering/robotInspectsEquipment
+    (:from :isco-2144-mechanical-engineering/InspectionRobot)
+    (:to :isco-2144-mechanical-engineering/EquipmentAsset)
+    (:foreign-key :isco-2144-mechanical-engineering/entityId))
+
+  (relation :isco-2144-mechanical-engineering/measurementSupportsSignOff
+    (:from :isco-2144-mechanical-engineering/MeasurementRecord)
+    (:to :isco-2144-mechanical-engineering/DesignSignOff)
+    (:foreign-key :isco-2144-mechanical-engineering/entityId))
+
+  (action :isco-2144-mechanical-engineering/register-inspection-robot
+    (:target :isco-2144-mechanical-engineering/InspectionRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new field-inspection robot unit into the ontology with initial calibration and sensor configuration."))
+
+  (action :isco-2144-mechanical-engineering/record-vibration-measurement
+    (:target :isco-2144-mechanical-engineering/MeasurementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new vibration or physical measurement captured by the inspection robot during field work."))
+
+  (action :isco-2144-mechanical-engineering/submit-actor-proposal
+    (:target :isco-2144-mechanical-engineering/ActorProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit an action proposal from the actor agent for governor evaluation and routing."))
+
+  (action :isco-2144-mechanical-engineering/approve-design-sign-off
+    (:target :isco-2144-mechanical-engineering/DesignSignOff)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant human sign-off approval for a high-risk or safety-critical design change."))
+
+  (action :isco-2144-mechanical-engineering/activate-governor-policy
+    (:target :isco-2144-mechanical-engineering/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or deactivate a governor policy rule set to control action gating behavior."))
+
+  (action :isco-2144-mechanical-engineering/decommission-equipment-asset
+    (:target :isco-2144-mechanical-engineering/EquipmentAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an equipment asset as decommissioned and halt further inspection scheduling."))
+
+)

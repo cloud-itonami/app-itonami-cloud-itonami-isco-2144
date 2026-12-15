@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-214-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2144",
+  "ontologySha256": "a30ae0e8b815a5453e8b593cb4807cadad7a869fc224a358349e6372cc88d366",
+  "ontologyMetadataSha256": "7049b6ee1f18d6de67f51692792bd25b607f2d8bb645a9cdd9482c8e8fd22123",
+  "sdkTreeSha256": "1cafcd9ff297c7687f454e3f7cccdc7f5dbf3e8d37d407f7e2a448bee51426dc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ba96b0936d1edcca0fe8057dde104b6f38158e3970c16b5123d5dc6d0a66f194"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eca222324a7342906fa97ecd4d1faccbabaea3e4a36c520e671329c2498b6e08"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6434be1199a05efda6e5a65e1015fd81a54ccb8103bf4ba8e7a41455e0165834"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernorPolicy.ts",
+      "sha256": "dd06a7e6d381791c184386a53528d765fef53b07f5eb056f39169d896bc9fbe9"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDesignSignOff.ts",
+      "sha256": "8645b0b13b6ecc79b867ea3c9a6567124d4da72353581ccbe67e2808216f187d"
+    },
+    {
+      "path": "sdk/ontology/actions/decommissionEquipmentAsset.ts",
+      "sha256": "4cc6954372c823113bbe498fd3c9baf70b9c02e582be64eeb259f2ed19c7395b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVibrationMeasurement.ts",
+      "sha256": "ff6bc1724080c53ef8f1b9c6ab04029ab5579741eb873afb7336746f5a88511f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInspectionRobot.ts",
+      "sha256": "2fdf7827c56355b8220755245827e2f6f0a9ea3a0905980e2f42352b126c99be"
+    },
+    {
+      "path": "sdk/ontology/actions/submitActorProposal.ts",
+      "sha256": "8d3e8cd172bb6bf42b6a3a94909661977e764677a1e7bb7a1659607ada7d25e7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a06d02f46d29d676f0cd939b7a1eea03e2168518264cf9b74c486aaa70644da0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7199f0a54c431fe706f5d44728c4febf369efdd046d5af6dd2518428bbb5b35d"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorProposal.ts",
+      "sha256": "efc1299b5c8bde9f7088ebed15c66d4d1da899121e89b345af096a3603f05a41"
+    },
+    {
+      "path": "sdk/ontology/objects/DesignSignOff.ts",
+      "sha256": "8172c49edc907ab1043e7a6d4e2ca54fe64f176f8fc465efe5e4ba98b2d431fe"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentAsset.ts",
+      "sha256": "d84fd5c27e691d9e4eefa46e18e0893a6c48a43a50363bb6efdac10fe69df49d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "fee29bfc2f557bec0b89ceb455958c988529d1659695800c738a7dae20263cb9"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionRobot.ts",
+      "sha256": "67f852d177f702e30f715f5bcac38432d7a080215db9080d4959bf8d6d3dfd99"
+    },
+    {
+      "path": "sdk/ontology/objects/MeasurementRecord.ts",
+      "sha256": "bbf751be13996f252d6bc7470f890d66de4c3e855979676a6d30816b6db7ba13"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
