@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeasurementRecord } from './MeasurementRecord.js';
-import type { EquipmentAsset } from './EquipmentAsset.js';
+import type { Isco2144SchemeEntry } from './Isco2144SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionRobot {
+export namespace Isco2144Receipt {
   export type PropertyKeys =
-    | 'calibrationDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'robotModel'
-    | 'sensorCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly equipmentAssets: EquipmentAsset.ObjectSet;
-    readonly measurementRecords: MeasurementRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2144SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace InspectionRobot {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace InspectionRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'ReceiptId'
      */
-    readonly robotModel: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SensorCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sensorCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace InspectionRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionRobot, InspectionRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2144Receipt, Isco2144Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionRobot.Props = keyof InspectionRobot.Props,
-  > = $Osdk.Instance<InspectionRobot, OPTIONS, K>;
+    K extends keyof Isco2144Receipt.Props = keyof Isco2144Receipt.Props,
+  > = $Osdk.Instance<Isco2144Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionRobot.Props = keyof InspectionRobot.Props,
+    K extends keyof Isco2144Receipt.Props = keyof Isco2144Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionRobot extends $ObjectTypeDefinition {
+export interface Isco2144Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionRobot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2144Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionRobot.ObjectSet;
-    props: InspectionRobot.Props;
-    linksType: InspectionRobot.Links;
-    strictProps: InspectionRobot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InspectionRobot';
-    description: 'Autonomous robot unit that performs equipment measurement, vibration sensing, and physical component inspection under actor governance.';
-    displayName: 'Field Inspection Robot';
+    objectSet: Isco2144Receipt.ObjectSet;
+    props: Isco2144Receipt.Props;
+    linksType: Isco2144Receipt.Links;
+    strictProps: Isco2144Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2144Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2144.';
+    displayName: 'ISCO-2144 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface InspectionRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      equipmentAssets: $ObjectMetadata.Link<EquipmentAsset, true>;
-      measurementRecords: $ObjectMetadata.Link<MeasurementRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2144SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface InspectionRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface InspectionRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'ReceiptId'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      sensorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface InspectionRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionRobot';
+    rid: 'ri.Isco2144Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionRobot = {
+export const Isco2144Receipt = {
   type: 'object',
-  apiName: 'InspectionRobot',
+  apiName: 'Isco2144Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionRobot',
+    rid: 'ri.Isco2144Receipt',
   },
-} satisfies InspectionRobot & { internalDoNotUseMetadata: { rid: string } } as InspectionRobot;
+} satisfies Isco2144Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2144Receipt;

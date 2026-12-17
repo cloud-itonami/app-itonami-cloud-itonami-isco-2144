@@ -1,6 +1,6 @@
-export { ActorProposal } from './objects/ActorProposal.js';
-export { DesignSignOff } from './objects/DesignSignOff.js';
-export { EquipmentAsset } from './objects/EquipmentAsset.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { InspectionRobot } from './objects/InspectionRobot.js';
-export { MeasurementRecord } from './objects/MeasurementRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2144ConceptNode } from './objects/Isco2144ConceptNode.js';
+export { Isco2144CrosswalkEdge } from './objects/Isco2144CrosswalkEdge.js';
+export { Isco2144Receipt } from './objects/Isco2144Receipt.js';
+export { Isco2144SchemeEntry } from './objects/Isco2144SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
